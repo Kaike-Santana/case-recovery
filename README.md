@@ -40,7 +40,7 @@ Case_Recovery/
 ### Opção 2 — GitHub Pages
 Caso o repositório esteja publicado:
 ```
-https://<seu-usuario>.github.io/<nome-do-repo>/
+https://kaike-santana.github.io/case-recovery//
 ```
 
 ---
@@ -122,4 +122,4 @@ https://cdn.jsdelivr.net      ← Chart.js 4.4.1
 
 ---
 
-*Case desenvolvido para processo seletivo — Analista de BI SR · Recovery · 2025*
+*Case desenvolvido para processo seletivo — Analista de BI SR · Recovery · 2026*
