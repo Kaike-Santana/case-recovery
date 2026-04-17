@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Técnico · Recovery · Kaike Santana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #F5F2E9;
+    --bg-soft: #EEEAE0;
+    --ink: #1B1B1B;
+    --ink-2: #2E2E2E;
+    --muted: #7A7469;
+    --rule: #D9D2C3;
+    --accent: #7A1C1C;
+    --accent-soft: #A83A3A;
+    --positive: #2D4A22;
+    --positive-soft: #4F7A3C;
+    --amber: #C08B2B;
+    --paper: #FDFBF4;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 700px) { .wrap { padding: 0 20px; } }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,242,233,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  nav .brand { font-family: 'Fraunces', serif; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+  nav .brand .dot { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; transition: color .2s; letter-spacing: 0.01em; }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 820px) { nav ul { display: none; } }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 120px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+  .section-kicker {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; letter-spacing: -0.02em; font-weight: 500; }
+  h1 { font-size: clamp(48px, 8vw, 92px); line-height: 1.02; font-variation-settings: 'opsz' 144; }
+  h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; font-variation-settings: 'opsz' 72; margin-bottom: 24px; }
+  h3 { font-size: 26px; line-height: 1.2; font-weight: 500; margin-bottom: 12px; font-variation-settings: 'opsz' 36; }
+  h4 { font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-family: 'Manrope', sans-serif; }
+  p { color: var(--ink-2); font-size: 17px; margin-bottom: 16px; }
+  p.lead { font-size: 21px; color: var(--ink); line-height: 1.5; }
+  em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; }
+  strong { font-weight: 700; color: var(--ink); }
+  .highlight { background: linear-gradient(180deg, transparent 60%, rgba(192,139,43,0.22) 60%); padding: 0 3px; }
+
+  /* ===== COVER ===== */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0 60px;
+  }
+  #cover::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 85% 30%, rgba(192,139,43,0.14) 0%, transparent 45%),
+      radial-gradient(circle at 15% 80%, rgba(122,28,28,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  #cover .wrap { position: relative; z-index: 1; width: 100%; }
+  .cover-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 36px; text-transform: uppercase; display: flex; gap: 24px; flex-wrap: wrap; }
+  .cover-meta span strong { color: var(--ink); font-weight: 600; }
+  #cover h1 { margin-bottom: 36px; max-width: 940px; }
+  #cover h1 em { color: var(--accent); }
+  .cover-sub { max-width: 650px; color: var(--muted); font-size: 19px; line-height: 1.5; margin-bottom: 48px; }
+  .cover-byline {
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    display: flex; align-items: baseline; gap: 32px; flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .cover-byline .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .cover-byline .value { font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink); }
+  .cover-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; animation: bounce 2.2s infinite; }
+  @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+  /* ===== CARDS / GRIDS ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 820px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .card.accent { border-left: 4px solid var(--accent); }
+  .card.positive { border-left: 4px solid var(--positive); }
+  .card.amber { border-left: 4px solid var(--amber); }
+
+  /* ===== KPI ===== */
+  .kpi {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .kpi .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .kpi .value {
+    font-family: 'Fraunces', serif;
+    font-size: 42px; line-height: 1;
+    font-weight: 500;
+    color: var(--ink);
+    font-variation-settings: 'opsz' 72;
+    margin-bottom: 8px;
+  }
+  .kpi .value.accent { color: var(--accent); }
+  .kpi .value.positive { color: var(--positive); }
+  .kpi .sub { font-size: 13px; color: var(--muted); }
+
+  /* ===== STEPS (abordagem) ===== */
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .step { counter-increment: step; background: var(--paper); padding: 32px 26px; position: relative; }
+  .step::before {
+    content: "0" counter(step);
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 48px; color: var(--accent);
+    display: block; margin-bottom: 18px; line-height: 1;
+    font-variation-settings: 'opsz' 72;
+  }
+  .step h4 { margin-bottom: 10px; color: var(--ink); font-size: 15px; text-transform: none; letter-spacing: 0; font-family: 'Fraunces', serif; font-weight: 500; }
+  .step p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* ===== CHARTS ===== */
+  .chart-box { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 28px; }
+  .chart-box .title { font-family: 'Fraunces', serif; font-size: 22px; margin-bottom: 4px; font-weight: 500; font-variation-settings: 'opsz' 36; }
+  .chart-box .caption { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .chart-wrapper { position: relative; height: 320px; }
+  .chart-wrapper.tall { height: 400px; }
+  .chart-wrapper.short { height: 260px; }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    background: var(--paper);
+    border-left: 4px solid var(--accent);
+    padding: 28px 32px;
+    margin: 28px 0;
+    border-radius: 0 4px 4px 0;
+    box-shadow: var(--shadow);
+  }
+  .callout.positive { border-left-color: var(--positive); }
+  .callout.amber { border-left-color: var(--amber); }
+  .callout .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .callout.positive .label { color: var(--positive); }
+  .callout.amber .label { color: var(--amber); }
+  .callout p { margin: 0; font-size: 17px; color: var(--ink); }
+  .callout p + p { margin-top: 10px; }
+
+  /* ===== TABLE ===== */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+  th { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--bg-soft); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; font-family: 'JetBrains Mono', monospace; }
+  td.accent { color: var(--accent); font-weight: 600; }
+  td.positive { color: var(--positive); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+
+  /* ===== HEATMAP ===== */
+  .heatmap { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .heatmap .cell { background: var(--paper); padding: 14px 10px; text-align: center; font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .heatmap .cell.header { font-weight: 600; background: var(--bg-soft); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 12px 8px; }
+  .heatmap .cell.rowlabel { background: var(--bg-soft); font-weight: 600; font-family: 'Manrope', sans-serif; font-size: 13px; text-align: left; padding-left: 14px; text-transform: capitalize; color: var(--ink); }
+
+  /* ===== CODE ===== */
+  pre { background: #1a1a1a; color: #E6E6E6; padding: 24px; border-radius: 4px; overflow-x: auto; font-size: 13px; line-height: 1.55; font-family: 'JetBrains Mono', monospace; margin: 0; }
+  .code-block {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .code-block .head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-soft);
+  }
+  .code-block .head .name {
+    font-family: 'Fraunces', serif;
+    font-size: 16px; font-weight: 500;
+  }
+  .code-block .head .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  pre code .k { color: #FF79C6; } /* keyword */
+  pre code .s { color: #F1FA8C; } /* string */
+  pre code .n { color: #BD93F9; } /* number */
+  pre code .c { color: #7A7A7A; font-style: italic; } /* comment */
+  pre code .f { color: #50FA7B; } /* function */
+  pre code .o { color: #FF79C6; } /* operator/brackets */
+  pre code .i { color: #8BE9FD; } /* identifier */
+
+  /* ===== RECOMMENDATIONS ===== */
+  .recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .recs { grid-template-columns: 1fr; } }
+  .rec { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 32px 28px; position: relative; }
+  .rec .horizon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .rec h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--accent);
+  }
+  .rec.med h3 { color: var(--amber); }
+  .rec.long h3 { color: var(--positive); }
+  .rec ul { list-style: none; padding: 0; }
+  .rec li {
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14px; color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .rec li:first-child { border-top: none; }
+  .rec li strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; font-weight: 600; }
+
+  /* ===== NUMBERED BIG ===== */
+  .mega-stat {
+    display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center;
+    padding: 40px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    margin: 40px 0;
+  }
+  .mega-stat .num {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: 120px; line-height: 0.9;
+    color: var(--accent);
+    font-variation-settings: 'opsz' 144;
+  }
+  .mega-stat .num.positive { color: var(--positive); }
+  .mega-stat .text { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 700px) { .mega-stat { grid-template-columns: 1fr; gap: 12px; } .mega-stat .num { font-size: 72px; } }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--ink); color: #C4BEB0; padding: 80px 0 40px; }
+  footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+  @media (max-width: 820px) { footer .wrap { grid-template-columns: 1fr; gap: 32px; } }
+  footer h4 { color: #F5F2E9; margin-bottom: 16px; font-size: 12px; }
+  footer p, footer li { font-size: 14px; color: #8E8A80; }
+  footer ul { list-style: none; }
+  footer li { padding: 4px 0; }
+  footer .brand-big { font-family: 'Fraunces', serif; font-size: 28px; color: #F5F2E9; margin-bottom: 12px; font-weight: 500; font-variation-settings: 'opsz' 48; }
+  footer .bottom { border-top: 1px solid #2a2a2a; margin-top: 60px; padding-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A655A; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+
+  /* ===== MISC ===== */
+  .divider-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 48px 0 20px; display: flex; align-items: center; gap: 16px; }
+  .divider-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .intro-block { margin-bottom: 56px; max-width: 780px; }
+  .spacer-lg { height: 40px; }
+  .spacer-md { height: 24px; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Recovery<span class="dot">.</span> Case</div>
+    <ul>
+      <li><a href="#abordagem">Abordagem</a></li>
+      <li><a href="#dados">Dados</a></li>
+      <li><a href="#queda">A queda é real?</a></li>
+      <li><a href="#drivers">Drivers</a></li>
+      <li><a href="#recomendacoes">Recomendações</a></li>
+      <li><a href="#sql">SQL</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== COVER ==================== -->
+<section id="cover">
+  <div class="wrap">
+    <div class="cover-meta">
+      <span><strong>RECOVERY</strong> · Gestão e Recuperação de Crédito</span>
+      <span>Processo Seletivo · Analista de BI Sênior</span>
+    </div>
+    <h1>Diagnóstico de performance em <em>recuperação</em> de crédito.</h1>
+    <p class="cover-sub">Investigação da queda de performance identificada pela área de cobrança: a variação observada é real ou explicada por mudanças no perfil da carteira? Quais são os principais drivers? Que ações podem reverter o resultado?</p>
+    <div class="cover-byline">
+      <div>
+        <span class="label">Autor</span>
+        <span class="value">Kaike Santana</span>
+      </div>
+      <div>
+        <span class="label">Papel</span>
+        <span class="value">Analista de BI (foco em Analytics)</span>
+      </div>
+      <div>
+        <span class="label">Entrega</span>
+        <span class="value">Apresentação — 20 min</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-scroll">↓ Role para ver</div>
+</section>
+
+<!-- ==================== ABORDAGEM ==================== -->
+<section id="abordagem">
+  <div class="wrap">
+    <span class="section-kicker">01 · Abordagem</span>
+    <h2>Da pergunta da liderança à<br>recomendação de negócio.</h2>
+    <p class="lead intro-block">O enunciado traz uma preocupação — "queda de performance" — sem definir a métrica, o horizonte nem a causa. Antes de olhar os dados, estruturei o problema em quatro passos para que cada resposta tenha um método claro por trás.</p>
+
+    <div class="steps">
+      <div class="step">
+        <h4>Definir a métrica</h4>
+        <p>Taxa de recuperação = R$ pago ÷ R$ devido. Corrigir o viés de maturação usando <strong>janela MOB</strong> (pagamentos feitos até N dias após entrada).</p>
+      </div>
+      <div class="step">
+        <h4>Validar a queda</h4>
+        <p>Comparar safras em janelas MOB iguais. Se a queda persiste em janela fixa, não é artefato de tempo de maturação.</p>
+      </div>
+      <div class="step">
+        <h4>Decompor drivers</h4>
+        <p>Dividir em <strong>mix</strong> (mudou a composição da carteira?) vs <strong>performance</strong> (piorou a taxa dentro de cada segmento?). Usar <em>shift-share</em> e contrafactual.</p>
+      </div>
+      <div class="step">
+        <h4>Traduzir em ação</h4>
+        <p>Converter drivers em alavancas operacionais: o que depende do <em>perfil da entrada</em>, o que depende do <em>processo de cobrança</em>.</p>
+      </div>
+    </div>
+
+    <div class="callout amber" style="margin-top:40px;">
+      <div class="label">Princípio metodológico</div>
+      <p>Uma taxa de recuperação só é comparável entre safras se observada no mesmo tempo de vida (MOB). Comparar jan/2025 com set/2025 de maneira ingênua infla a safra antiga (mais tempo para pagar) e penaliza a safra nova. Toda comparação temporal aqui é <strong>MOB-normalizada</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DADOS ==================== -->
+<section id="dados">
+  <div class="wrap">
+    <span class="section-kicker">02 · Base analítica</span>
+    <h2>Três tabelas, uma janela de<br>9 meses, integridade completa.</h2>
+
+    <div class="grid-4" style="margin-top:40px;">
+      <div class="kpi">
+        <div class="label">Contratos</div>
+        <div class="value">8.000</div>
+        <div class="sub">Entrada: jan–jun/2025</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Clientes únicos</div>
+        <div class="value">3.000</div>
+        <div class="sub">2.795 com contrato na carteira</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Pagamentos</div>
+        <div class="value">4.838</div>
+        <div class="sub">jan–set/2025</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Dívida total</div>
+        <div class="value">R$ 16,1mi</div>
+        <div class="sub">Ticket mediano R$ 1.414</div>
+      </div>
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Qualidade dos dados</h4>
+        <p style="font-size:15px;">Zero nulos nas três tabelas. Integridade referencial 100% — todos os contratos estão em <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">clientes</code>, todos os pagamentos estão em <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">contratos</code>. Delimitador <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">;</code> e decimal <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">,</code>  (padrão pt-BR) tratados no ingestor.</p>
+        <p style="font-size:15px;">Ausência de duplicidades em <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">id_contrato</code> e <code style="font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg-soft);padding:1px 6px;border-radius:2px;">id_pagamento</code>. Contratos sem pagamento no período: 4.771 (60%) — comportamento esperado em cobrança.</p>
+      </div>
+      <div class="card">
+        <h4>Observação importante sobre a janela</h4>
+        <p style="font-size:15px;">Entradas em 6 safras mensais (jan a jun/2025) e pagamentos observados até 26/set/2025. Isso permite observar <strong>pelo menos 90 dias de MOB</strong> para todas as safras — condição essencial para comparação justa entre elas.</p>
+        <p style="font-size:15px;">Para safras a partir de abril, MOB máximo observável varia de 117d (maio) a 178d (abril).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== A QUEDA É REAL? ==================== -->
+<section id="queda">
+  <div class="wrap">
+    <span class="section-kicker">03 · Pergunta 1</span>
+    <h2>A queda de performance<br>é <em>real</em>?</h2>
+    <p class="lead intro-block">Para responder, precisamos de uma métrica que não dependa do tempo que uma safra tem para pagar. A taxa bruta de recuperação é enganosa: safras mais antigas acumularam mais pagamentos. A comparação correta usa <strong>janela fixa de MOB</strong> — quanto cada safra recuperou nos seus primeiros 30, 60 e 90 dias de vida.</p>
+
+    <div class="chart-box">
+      <div class="title">Taxa de recuperação por safra de entrada, em janelas MOB fixas</div>
+      <div class="caption">Pagamentos acumulados até N dias após data de entrada ÷ valor total da dívida na safra. Todas as safras observadas em pelo menos 90 dias.</div>
+      <div class="chart-wrapper tall"><canvas id="chartSafraMob"></canvas></div>
+    </div>
+
+    <div class="mega-stat">
+      <div class="num">−10,5 <span style="font-size:52px;">pp</span></div>
+      <div class="text">De <strong>26,58%</strong> (média ponderada jan–mar) para <strong>16,08%</strong> (média ponderada abr–jun) em taxa de recuperação em 90 dias de MOB. A queda persiste em todas as janelas (30d, 60d, 90d), o que elimina a hipótese de ser apenas um descompasso de maturação.</div>
+    </div>
+
+    <div class="chart-box">
+      <div class="title">Curva de recuperação acumulada por safra</div>
+      <div class="caption">Percentual da dívida recuperado ao longo dos primeiros 120 dias de MOB. Safras abril-junho ficam em um patamar claramente inferior.</div>
+      <div class="chart-wrapper tall"><canvas id="chartCurva"></canvas></div>
+    </div>
+
+    <div class="callout">
+      <div class="label">Resposta 1</div>
+      <p><strong>Sim, a queda é real.</strong> Em janela MOB comparável (90 dias), a taxa cai de ~27% para ~15-17% a partir de abril/2025. O ponto de quebra é claro: março ainda performa como janeiro e fevereiro; abril, maio e junho marcam um patamar novo, mais baixo.</p>
+      <p>Esse resultado <strong>exige resposta</strong>, mas ainda não diz nada sobre a causa. A próxima seção isola <em>onde</em> a queda acontece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DRIVERS ==================== -->
+<section id="drivers">
+  <div class="wrap">
+    <span class="section-kicker">04 · Pergunta 2</span>
+    <h2>Quais são os <em>drivers</em><br>da variação?</h2>
+    <p class="lead intro-block">Se a queda é real, ela tem uma de duas naturezas — ou uma mistura. Pode ser <strong>mix</strong> (a composição da carteira mudou para um perfil pior, mesmo mantendo a qualidade da operação) ou <strong>performance</strong> (a operação passou a recuperar menos dentro dos mesmos perfis). A maneira honesta de separar é comparar, segmento a segmento, a composição e a taxa de recuperação entre os dois períodos.</p>
+
+    <div class="divider-label">Dimensões estáveis entre os períodos</div>
+
+    <div class="grid-3">
+      <div class="chart-box">
+        <div class="title">Produto</div>
+        <div class="caption">Distribuição da dívida</div>
+        <div class="chart-wrapper short"><canvas id="chartProduto"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="title">Faixa de renda</div>
+        <div class="caption">Distribuição da dívida</div>
+        <div class="chart-wrapper short"><canvas id="chartRenda"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="title">Faixa de score</div>
+        <div class="caption">Distribuição da dívida</div>
+        <div class="chart-wrapper short"><canvas id="chartScore"></canvas></div>
+      </div>
+    </div>
+
+    <div class="callout positive" style="margin-top:32px;">
+      <div class="label">Observação</div>
+      <p>Produto, renda e score apresentam composição <strong>praticamente idêntica</strong> entre jan-mar e abr-jun (diferenças de 1-2 pontos percentuais). Isso descarta essas três dimensões como responsáveis pela mudança.</p>
+    </div>
+
+    <div class="divider-label">Dimensões que mudaram drasticamente</div>
+
+    <div class="grid-2">
+      <div class="chart-box">
+        <div class="title">Faixa de dias em atraso</div>
+        <div class="caption">Distribuição da dívida por período de entrada</div>
+        <div class="chart-wrapper"><canvas id="chartAtraso"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="title">Faixa de valor da dívida</div>
+        <div class="caption">Distribuição da dívida por período de entrada</div>
+        <div class="chart-wrapper"><canvas id="chartValor"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card accent">
+        <h4>Dias em atraso — mediana</h4>
+        <p style="font-size:17px;"><strong style="color:var(--accent); font-size:32px; font-family:'Fraunces', serif;">44 → 119 dias</strong></p>
+        <p style="font-size:14px;color:var(--muted);">Jan-Mar: distribuição balanceada de 0-30, 31-60 e 61-90 dias (≈⅓ em cada). Abr-Jun: <strong>73% dos contratos entram com 91+ dias de atraso</strong> — faixa inexistente na carteira anterior.</p>
+      </div>
+      <div class="card accent">
+        <h4>Valor da dívida — composição de R$6k+</h4>
+        <p style="font-size:17px;"><strong style="color:var(--accent); font-size:32px; font-family:'Fraunces', serif;">5,2% → 19,8%</strong></p>
+        <p style="font-size:14px;color:var(--muted);">O ticket da carteira ficou substancialmente mais pesado. Contratos acima de R$6k passaram a representar <strong>quase ⅕ do volume de entrada</strong>, contra 1/20 no período anterior.</p>
+      </div>
+    </div>
+
+    <div class="divider-label">O teste decisivo: contrafactual</div>
+
+    <p class="lead" style="max-width:820px; margin-bottom:28px;">Se a causa for o perfil de atraso da carteira, então aplicar as taxas-por-faixa-de-atraso do período "bom" (jan-mar) à composição do período "ruim" (abr-jun) deveria reproduzir a taxa efetivamente observada no período ruim. Se reproduzir, a queda é mix. Se não reproduzir — se o contrafactual for significativamente melhor que o real — sobra performance.</p>
+
+    <div class="chart-box">
+      <div class="title">Contrafactual — aplicando taxas do período bom à carteira do período ruim</div>
+      <div class="caption">Se a operação de abr-jun mantivesse as mesmas taxas por faixa de atraso de jan-mar, qual seria a taxa global?</div>
+      <div class="chart-wrapper"><canvas id="chartCF"></canvas></div>
+    </div>
+
+    <div class="mega-stat">
+      <div class="num positive">0,13 <span style="font-size:52px;">pp</span></div>
+      <div class="text">A diferença entre o <strong>contrafactual (16,21%)</strong> e a <strong>taxa real de abr-jun (16,08%)</strong> é praticamente nula. A queda de 10,5 pp em relação a jan-mar é <strong>quase 100% explicada pela mudança no perfil de atraso da carteira</strong>. A performance operacional, <em>dentro</em> de cada faixa de atraso, está estável.</div>
+    </div>
+
+    <div class="chart-box">
+      <div class="title">Taxa de recuperação por faixa de atraso — toda a carteira</div>
+      <div class="caption">A relação taxa × atraso é monotônica e forte — cada 30 dias a mais no atraso de entrada remove ~5 pp da taxa em 90d MOB.</div>
+      <div class="chart-wrapper"><canvas id="chartAtrasoTaxa"></canvas></div>
+    </div>
+
+    <div class="spacer-lg"></div>
+    <h3 style="font-size:22px;">Heatmap — taxa de recuperação @ 90d MOB</h3>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:20px;">Produto × Faixa de atraso. Cores mais escuras = taxas mais baixas. O padrão "quanto mais velho, pior" é consistente em todos os produtos.</p>
+    <div id="heatmap"></div>
+
+    <div class="callout" style="margin-top:40px;">
+      <div class="label">Resposta 2</div>
+      <p><strong>O driver é mix, não performance.</strong> A partir de abril a carteira passou a receber contratos sistematicamente mais velhos e de ticket maior. Dentro de cada faixa de atraso, a taxa não mudou — mas a concentração passou a ser em faixas com taxa estruturalmente menor (91+ dias ≈ 15% vs 0-30 dias ≈ 32%).</p>
+      <p>Em termos práticos: <em>não é que a cobrança esteja cobrando pior — é que ela está cobrando uma carteira pior</em>.</p>
+    </div>
+
+    <div class="callout amber" style="margin-top:24px;">
+      <div class="label">Ressalva</div>
+      <p>Esse diagnóstico é conclusivo para o <strong>sintoma agregado</strong>. A próxima camada de análise seria validar <em>por que</em> o perfil da entrada mudou — mudança contratual com credores, incorporação de nova base, mudança de política de elegibilidade da cobrança. Isso exige dados de processo que não estão no escopo deste case, mas é o ponto imediato a checar com as áreas de Operações e Comercial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RECOMENDAÇÕES ==================== -->
+<section id="recomendacoes">
+  <div class="wrap">
+    <span class="section-kicker">05 · Pergunta 3</span>
+    <h2>Que <em>ações</em> podem<br>melhorar os resultados?</h2>
+    <p class="lead intro-block">O diagnóstico muda completamente a prescrição. Se fosse queda de performance, a recomendação seria olhar para equipe e processo. Como é mudança de perfil da entrada, as alavancas são <strong>upstream</strong> (entrada da carteira) e de <strong>adequação de estratégia</strong> (cobrar uma carteira mais velha exige tática diferente).</p>
+
+    <div class="recs">
+      <div class="rec">
+        <div class="horizon">Horizonte 0-60 dias</div>
+        <h3>Reagir ao mix</h3>
+        <ul>
+          <li><strong>Diferenciar esforço por faixa de atraso</strong>Concentrar capacidade humana em 0-60d (taxa >30%). Dígito e digital para 91+d (taxa ~15%), onde esforço humano dá ROI marginal baixo.</li>
+          <li><strong>Ofertas escalonadas por idade da dívida</strong>Percentual de desconto, parcelamento e tempo de negociação variáveis por faixa. Para 121+d, acordos mais agressivos têm retorno esperado maior do que tentativa de recuperação integral.</li>
+          <li><strong>Dashboard MOB-normalizado</strong>Substituir taxa bruta do mês pela taxa por safra em janela MOB fixa. Evita falsos alarmes e falsos positivos na liderança.</li>
+        </ul>
+      </div>
+      <div class="rec med">
+        <div class="horizon">Horizonte 2-6 meses</div>
+        <h3>Atacar a entrada</h3>
+        <ul>
+          <li><strong>Reunião com originadores</strong>Entender a mudança nas carteiras recebidas a partir de abril. Renegociar preço pago por carteira que chega com 120+ dias (valor justo é significativamente menor dado o yield esperado).</li>
+          <li><strong>Acordo de SLA de idade de carteira</strong>Estabelecer limite contratual de dias em atraso de entrada — ou curva de pricing indexada à idade.</li>
+          <li><strong>Modelagem de recuperabilidade</strong>Score interno combinando faixa_atraso, valor, faixa_renda e score_risco. Primeira versão possível com regressão logística sobre "contrato quitou em 90d".</li>
+        </ul>
+      </div>
+      <div class="rec long">
+        <div class="horizon">Horizonte 6-12 meses</div>
+        <h3>Estruturar a decisão</h3>
+        <ul>
+          <li><strong>Pricing dinâmico de aquisição</strong>Modelo financeiro que traduz perfil da carteira em preço máximo de compra. Compra só ocorre acima do yield mínimo exigido pela operação.</li>
+          <li><strong>Estratégia omnichannel por segmento</strong>Jornada customizada por clusterização: contato forte em 0-60d bom score, digital-only em 121+d baixo score, humano dedicado em tickets >R$6k.</li>
+          <li><strong>Governança de dados do funil</strong>Instrumentar ações de cobrança (tentativas, canal, acordo ofertado, acordo aceito). Sem isso, não se mede eficiência operacional real — só resultado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout positive" style="margin-top:40px;">
+      <div class="label">Tese central para a liderança</div>
+      <p>A queda observada não é um problema de cobrança — é um problema de <strong>composição</strong>. Continuar tratando como problema operacional aloca esforço no lugar errado. A maior alavanca de valor está no <em>preço pago por carteira</em> e na <em>segmentação da estratégia de contato</em> à idade da dívida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SQL ==================== -->
+<section id="sql">
+  <div class="wrap">
+    <span class="section-kicker">06 · Anexo</span>
+    <h2>As queries em T-SQL</h2>
+    <p class="lead intro-block">Esta seção traz as consultas equivalentes às análises apresentadas, escritas em T-SQL (SQL Server). As três tabelas são <code style="font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--bg-soft);padding:2px 8px;border-radius:2px;">dbo.clientes</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--bg-soft);padding:2px 8px;border-radius:2px;">dbo.contratos</code> e <code style="font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--bg-soft);padding:2px 8px;border-radius:2px;">dbo.pagamentos</code>, com os campos descritos no dicionário do case.</p>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">1. Taxa de recuperação por safra em janela MOB de 90 dias</span>
+        <span class="tag">CORE</span>
+      </div>
+      <pre><code><span class="c">-- Entrega o gráfico "Taxa por safra × MOB"</span>
+<span class="c">-- Parâmetro: @janela_dias = 30, 60 ou 90</span>
+<span class="k">DECLARE</span> <span class="i">@janela_dias</span> <span class="k">INT</span> <span class="o">=</span> <span class="n">90</span><span class="o">;</span>
+
+<span class="k">WITH</span> <span class="i">pagamentos_janela</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">p</span><span class="o">.</span><span class="i">valor_pago</span><span class="o">)</span> <span class="k">AS</span> <span class="i">valor_pago_na_janela</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">pagamentos</span> <span class="i">p</span>
+    <span class="k">INNER JOIN</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span> <span class="k">ON</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+    <span class="k">WHERE</span> <span class="f">DATEDIFF</span><span class="o">(</span><span class="k">DAY</span><span class="o">,</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="i">p</span><span class="o">.</span><span class="i">data_pagamento</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="i">@janela_dias</span>
+    <span class="k">GROUP BY</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="o">)</span>
+<span class="k">SELECT</span>
+    <span class="f">FORMAT</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="s">'yyyy-MM'</span><span class="o">)</span> <span class="k">AS</span> <span class="i">safra_entrada</span><span class="o">,</span>
+    <span class="f">COUNT</span><span class="o">(*)</span>                               <span class="k">AS</span> <span class="i">qtd_contratos</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span>                <span class="k">AS</span> <span class="i">divida_total</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="f">ISNULL</span><span class="o">(</span><span class="i">pj</span><span class="o">.</span><span class="i">valor_pago_na_janela</span><span class="o">,</span> <span class="n">0</span><span class="o">))</span> <span class="k">AS</span> <span class="i">pago_na_janela</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="f">ISNULL</span><span class="o">(</span><span class="i">pj</span><span class="o">.</span><span class="i">valor_pago_na_janela</span><span class="o">,</span> <span class="n">0</span><span class="o">))</span> <span class="o">*</span> <span class="n">1.0</span>
+        <span class="o">/</span> <span class="f">NULLIF</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">),</span> <span class="n">0</span><span class="o">)</span>     <span class="k">AS</span> <span class="i">taxa_recuperacao</span>
+<span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span>
+<span class="k">LEFT JOIN</span> <span class="i">pagamentos_janela</span> <span class="i">pj</span> <span class="k">ON</span> <span class="i">pj</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="k">GROUP BY</span> <span class="f">FORMAT</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="s">'yyyy-MM'</span><span class="o">)</span>
+<span class="k">ORDER BY</span> <span class="i">safra_entrada</span><span class="o">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">2. Curva de recuperação acumulada por safra (MOB diário)</span>
+        <span class="tag">CURVA</span>
+      </div>
+      <pre><code><span class="c">-- Entrega o gráfico "Curva de recuperação"</span>
+<span class="c">-- Usa SUM OVER (...ROWS UNBOUNDED PRECEDING) para o acumulado</span>
+<span class="k">WITH</span> <span class="i">base</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="f">FORMAT</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="s">'yyyy-MM'</span><span class="o">)</span>                  <span class="k">AS</span> <span class="i">safra_entrada</span><span class="o">,</span>
+        <span class="f">DATEDIFF</span><span class="o">(</span><span class="k">DAY</span><span class="o">,</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="i">p</span><span class="o">.</span><span class="i">data_pagamento</span><span class="o">)</span> <span class="k">AS</span> <span class="i">mob_dias</span><span class="o">,</span>
+        <span class="i">p</span><span class="o">.</span><span class="i">valor_pago</span><span class="o">,</span>
+        <span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span>  <span class="i">c</span>
+    <span class="k">INNER JOIN</span> <span class="i">dbo</span><span class="o">.</span><span class="i">pagamentos</span> <span class="i">p</span> <span class="k">ON</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="o">),</span>
+<span class="i">divida_por_safra</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="f">FORMAT</span><span class="o">(</span><span class="i">data_entrada</span><span class="o">,</span> <span class="s">'yyyy-MM'</span><span class="o">)</span> <span class="k">AS</span> <span class="i">safra_entrada</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">valor_divida</span><span class="o">)</span>             <span class="k">AS</span> <span class="i">divida_total</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span>
+    <span class="k">GROUP BY</span> <span class="f">FORMAT</span><span class="o">(</span><span class="i">data_entrada</span><span class="o">,</span> <span class="s">'yyyy-MM'</span><span class="o">)</span>
+<span class="o">),</span>
+<span class="i">pago_por_mob</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">safra_entrada</span><span class="o">,</span>
+        <span class="i">mob_dias</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">valor_pago</span><span class="o">)</span> <span class="k">AS</span> <span class="i">pago_no_dia_mob</span>
+    <span class="k">FROM</span> <span class="i">base</span>
+    <span class="k">GROUP BY</span> <span class="i">safra_entrada</span><span class="o">,</span> <span class="i">mob_dias</span>
+<span class="o">)</span>
+<span class="k">SELECT</span>
+    <span class="i">p</span><span class="o">.</span><span class="i">safra_entrada</span><span class="o">,</span>
+    <span class="i">p</span><span class="o">.</span><span class="i">mob_dias</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">p</span><span class="o">.</span><span class="i">pago_no_dia_mob</span><span class="o">)</span> <span class="k">OVER</span> <span class="o">(</span>
+        <span class="k">PARTITION BY</span> <span class="i">p</span><span class="o">.</span><span class="i">safra_entrada</span>
+        <span class="k">ORDER BY</span> <span class="i">p</span><span class="o">.</span><span class="i">mob_dias</span>
+        <span class="k">ROWS UNBOUNDED PRECEDING</span>
+    <span class="o">)</span> <span class="o">/</span> <span class="i">d</span><span class="o">.</span><span class="i">divida_total</span> <span class="k">AS</span> <span class="i">taxa_acumulada</span>
+<span class="k">FROM</span> <span class="i">pago_por_mob</span>  <span class="i">p</span>
+<span class="k">INNER JOIN</span> <span class="i">divida_por_safra</span> <span class="i">d</span> <span class="k">ON</span> <span class="i">d</span><span class="o">.</span><span class="i">safra_entrada</span> <span class="o">=</span> <span class="i">p</span><span class="o">.</span><span class="i">safra_entrada</span>
+<span class="k">ORDER BY</span> <span class="i">p</span><span class="o">.</span><span class="i">safra_entrada</span><span class="o">,</span> <span class="i">p</span><span class="o">.</span><span class="i">mob_dias</span><span class="o">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">3. Composição da carteira por faixa de atraso × período</span>
+        <span class="tag">MIX</span>
+      </div>
+      <pre><code><span class="c">-- Base para os gráficos de composição e o heatmap.</span>
+<span class="c">-- Cria faixas diretamente no SELECT via CASE.</span>
+<span class="k">SELECT</span>
+    <span class="k">CASE</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span> <span class="o">&lt;=</span> <span class="s">'2025-03-31'</span> <span class="k">THEN</span> <span class="s">'A. Jan-Mar'</span>
+        <span class="k">ELSE</span> <span class="s">'B. Abr-Jun'</span>
+    <span class="k">END</span> <span class="k">AS</span> <span class="i">periodo</span><span class="o">,</span>
+    <span class="k">CASE</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+        <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+    <span class="k">END</span> <span class="k">AS</span> <span class="i">faixa_atraso</span><span class="o">,</span>
+    <span class="f">COUNT</span><span class="o">(*)</span>                <span class="k">AS</span> <span class="i">qtde_contratos</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span>  <span class="k">AS</span> <span class="i">divida_total</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span> <span class="o">*</span> <span class="n">100.0</span>
+        <span class="o">/</span> <span class="f">SUM</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">))</span> <span class="k">OVER</span> <span class="o">(</span>
+            <span class="k">PARTITION BY</span>
+                <span class="k">CASE WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span> <span class="o">&lt;=</span> <span class="s">'2025-03-31'</span>
+                     <span class="k">THEN</span> <span class="s">'A. Jan-Mar'</span> <span class="k">ELSE</span> <span class="s">'B. Abr-Jun'</span> <span class="k">END</span>
+          <span class="o">)</span> <span class="k">AS</span> <span class="i">pct_divida_no_periodo</span>
+<span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span>
+<span class="k">GROUP BY</span>
+    <span class="k">CASE WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span> <span class="o">&lt;=</span> <span class="s">'2025-03-31'</span> <span class="k">THEN</span> <span class="s">'A. Jan-Mar'</span> <span class="k">ELSE</span> <span class="s">'B. Abr-Jun'</span> <span class="k">END</span><span class="o">,</span>
+    <span class="k">CASE</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+        <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+    <span class="k">END</span>
+<span class="k">ORDER BY</span> <span class="i">periodo</span><span class="o">,</span> <span class="i">faixa_atraso</span><span class="o">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">4. Taxa de recuperação por segmento × período (mix vs performance)</span>
+        <span class="tag">DECOMPOSIÇÃO</span>
+      </div>
+      <pre><code><span class="c">-- Calcula a taxa @90d MOB cruzando período e faixa de atraso.</span>
+<span class="c">-- Comparar dentro da mesma faixa mostra se há componente de performance.</span>
+<span class="k">WITH</span> <span class="i">pagamentos_90d</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">p</span><span class="o">.</span><span class="i">valor_pago</span><span class="o">)</span> <span class="k">AS</span> <span class="i">pago_90</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">pagamentos</span> <span class="i">p</span>
+    <span class="k">INNER JOIN</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span> <span class="k">ON</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+    <span class="k">WHERE</span> <span class="f">DATEDIFF</span><span class="o">(</span><span class="k">DAY</span><span class="o">,</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="i">p</span><span class="o">.</span><span class="i">data_pagamento</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="n">90</span>
+    <span class="k">GROUP BY</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="o">),</span>
+<span class="i">enriquecido</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="k">CASE WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span> <span class="o">&lt;=</span> <span class="s">'2025-03-31'</span>
+             <span class="k">THEN</span> <span class="s">'A. Jan-Mar'</span> <span class="k">ELSE</span> <span class="s">'B. Abr-Jun'</span> <span class="k">END</span>   <span class="k">AS</span> <span class="i">periodo</span><span class="o">,</span>
+        <span class="k">CASE</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+            <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+        <span class="k">END</span>                                                        <span class="k">AS</span> <span class="i">faixa_atraso</span><span class="o">,</span>
+        <span class="i">c</span><span class="o">.</span><span class="i">produto</span><span class="o">,</span>
+        <span class="i">cl</span><span class="o">.</span><span class="i">faixa_renda</span><span class="o">,</span>
+        <span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">,</span>
+        <span class="f">ISNULL</span><span class="o">(</span><span class="i">pg</span><span class="o">.</span><span class="i">pago_90</span><span class="o">,</span> <span class="n">0</span><span class="o">)</span>                                    <span class="k">AS</span> <span class="i">pago_90</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span>       <span class="i">c</span>
+    <span class="k">INNER JOIN</span> <span class="i">dbo</span><span class="o">.</span><span class="i">clientes</span> <span class="i">cl</span> <span class="k">ON</span> <span class="i">cl</span><span class="o">.</span><span class="i">id_cliente</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_cliente</span>
+    <span class="k">LEFT JOIN</span> <span class="i">pagamentos_90d</span>   <span class="i">pg</span> <span class="k">ON</span> <span class="i">pg</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="o">)</span>
+<span class="k">SELECT</span>
+    <span class="i">periodo</span><span class="o">,</span>
+    <span class="i">faixa_atraso</span><span class="o">,</span>
+    <span class="f">COUNT</span><span class="o">(*)</span>                                          <span class="k">AS</span> <span class="i">qtde</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">valor_divida</span><span class="o">)</span>                             <span class="k">AS</span> <span class="i">divida</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">pago_90</span><span class="o">)</span>                                  <span class="k">AS</span> <span class="i">pago_90</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">pago_90</span><span class="o">)</span> <span class="o">/</span> <span class="f">NULLIF</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">valor_divida</span><span class="o">),</span> <span class="n">0</span><span class="o">)</span>   <span class="k">AS</span> <span class="i">taxa_90</span>
+<span class="k">FROM</span> <span class="i">enriquecido</span>
+<span class="k">GROUP BY</span> <span class="i">periodo</span><span class="o">,</span> <span class="i">faixa_atraso</span>
+<span class="k">ORDER BY</span> <span class="i">periodo</span><span class="o">,</span> <span class="i">faixa_atraso</span><span class="o">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">5. Contrafactual — aplicando taxas do período bom à carteira do período ruim</span>
+        <span class="tag">VALIDAÇÃO</span>
+      </div>
+      <pre><code><span class="c">-- Pega a taxa_90 observada em Jan-Mar por faixa de atraso (onde existir) e</span>
+<span class="c">-- aplica aos saldos de Abr-Jun. Se a taxa resultante ≈ taxa real de Abr-Jun,</span>
+<span class="c">-- a queda foi 100% mix.</span>
+<span class="k">WITH</span> <span class="i">base_90</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="k">CASE WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span> <span class="o">&lt;=</span> <span class="s">'2025-03-31'</span>
+             <span class="k">THEN</span> <span class="s">'A. Jan-Mar'</span> <span class="k">ELSE</span> <span class="s">'B. Abr-Jun'</span> <span class="k">END</span> <span class="k">AS</span> <span class="i">periodo</span><span class="o">,</span>
+        <span class="k">CASE</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+            <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+            <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+        <span class="k">END</span>                                                     <span class="k">AS</span> <span class="i">faixa_atraso</span><span class="o">,</span>
+        <span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">,</span>
+        <span class="f">ISNULL</span><span class="o">((</span><span class="k">SELECT</span> <span class="f">SUM</span><span class="o">(</span><span class="i">p2</span><span class="o">.</span><span class="i">valor_pago</span><span class="o">)</span>
+                 <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">pagamentos</span> <span class="i">p2</span>
+                 <span class="k">WHERE</span> <span class="i">p2</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span>
+                   <span class="k">AND</span> <span class="f">DATEDIFF</span><span class="o">(</span><span class="k">DAY</span><span class="o">,</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="i">p2</span><span class="o">.</span><span class="i">data_pagamento</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="n">90</span><span class="o">),</span>
+               <span class="n">0</span><span class="o">)</span>                                                    <span class="k">AS</span> <span class="i">pago_90</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span>
+<span class="o">),</span>
+<span class="i">taxa_bom</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">faixa_atraso</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">pago_90</span><span class="o">)</span> <span class="o">/</span> <span class="f">NULLIF</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">valor_divida</span><span class="o">),</span> <span class="n">0</span><span class="o">)</span> <span class="k">AS</span> <span class="i">taxa_bom</span>
+    <span class="k">FROM</span> <span class="i">base_90</span>
+    <span class="k">WHERE</span> <span class="i">periodo</span> <span class="o">=</span> <span class="s">'A. Jan-Mar'</span>
+    <span class="k">GROUP BY</span> <span class="i">faixa_atraso</span>
+<span class="o">),</span>
+<span class="i">taxa_ruim</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">faixa_atraso</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">pago_90</span><span class="o">)</span> <span class="o">/</span> <span class="f">NULLIF</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">valor_divida</span><span class="o">),</span> <span class="n">0</span><span class="o">)</span> <span class="k">AS</span> <span class="i">taxa_ruim</span>
+    <span class="k">FROM</span> <span class="i">base_90</span>
+    <span class="k">WHERE</span> <span class="i">periodo</span> <span class="o">=</span> <span class="s">'B. Abr-Jun'</span>
+    <span class="k">GROUP BY</span> <span class="i">faixa_atraso</span>
+<span class="o">)</span>
+<span class="k">SELECT</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">b</span><span class="o">.</span><span class="i">valor_divida</span> <span class="o">*</span> <span class="f">COALESCE</span><span class="o">(</span><span class="i">tb</span><span class="o">.</span><span class="i">taxa_bom</span><span class="o">,</span> <span class="i">tr</span><span class="o">.</span><span class="i">taxa_ruim</span><span class="o">))</span>
+        <span class="o">/</span> <span class="f">SUM</span><span class="o">(</span><span class="i">b</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span>                                 <span class="k">AS</span> <span class="i">taxa_contrafactual_abrjun</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">b</span><span class="o">.</span><span class="i">pago_90</span><span class="o">)</span>       <span class="o">/</span> <span class="f">SUM</span><span class="o">(</span><span class="i">b</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span>             <span class="k">AS</span> <span class="i">taxa_real_abrjun</span>
+<span class="k">FROM</span> <span class="i">base_90</span> <span class="i">b</span>
+<span class="k">LEFT JOIN</span> <span class="i">taxa_bom</span>  <span class="i">tb</span> <span class="k">ON</span> <span class="i">tb</span><span class="o">.</span><span class="i">faixa_atraso</span> <span class="o">=</span> <span class="i">b</span><span class="o">.</span><span class="i">faixa_atraso</span>
+<span class="k">LEFT JOIN</span> <span class="i">taxa_ruim</span> <span class="i">tr</span> <span class="k">ON</span> <span class="i">tr</span><span class="o">.</span><span class="i">faixa_atraso</span> <span class="o">=</span> <span class="i">b</span><span class="o">.</span><span class="i">faixa_atraso</span>
+<span class="k">WHERE</span> <span class="i">b</span><span class="o">.</span><span class="i">periodo</span> <span class="o">=</span> <span class="s">'B. Abr-Jun'</span><span class="o">;</span></code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="head">
+        <span class="name">6. Heatmap — taxa @90d por produto × faixa de atraso</span>
+        <span class="tag">SEGMENTO</span>
+      </div>
+      <pre><code><span class="c">-- Alimenta o heatmap da seção de drivers.</span>
+<span class="k">WITH</span> <span class="i">pagamentos_90d</span> <span class="k">AS</span> <span class="o">(</span>
+    <span class="k">SELECT</span>
+        <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span><span class="o">,</span>
+        <span class="f">SUM</span><span class="o">(</span><span class="i">p</span><span class="o">.</span><span class="i">valor_pago</span><span class="o">)</span> <span class="k">AS</span> <span class="i">pago_90</span>
+    <span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">pagamentos</span> <span class="i">p</span>
+    <span class="k">INNER JOIN</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span> <span class="k">ON</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+    <span class="k">WHERE</span> <span class="f">DATEDIFF</span><span class="o">(</span><span class="k">DAY</span><span class="o">,</span> <span class="i">c</span><span class="o">.</span><span class="i">data_entrada</span><span class="o">,</span> <span class="i">p</span><span class="o">.</span><span class="i">data_pagamento</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="n">90</span>
+    <span class="k">GROUP BY</span> <span class="i">p</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="o">)</span>
+<span class="k">SELECT</span>
+    <span class="i">c</span><span class="o">.</span><span class="i">produto</span><span class="o">,</span>
+    <span class="k">CASE</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+        <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+    <span class="k">END</span>                                              <span class="k">AS</span> <span class="i">faixa_atraso</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">)</span>                      <span class="k">AS</span> <span class="i">divida</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="f">ISNULL</span><span class="o">(</span><span class="i">pg</span><span class="o">.</span><span class="i">pago_90</span><span class="o">,</span> <span class="n">0</span><span class="o">))</span>              <span class="k">AS</span> <span class="i">pago_90</span><span class="o">,</span>
+    <span class="f">SUM</span><span class="o">(</span><span class="f">ISNULL</span><span class="o">(</span><span class="i">pg</span><span class="o">.</span><span class="i">pago_90</span><span class="o">,</span> <span class="n">0</span><span class="o">))</span>
+        <span class="o">/</span> <span class="f">NULLIF</span><span class="o">(</span><span class="f">SUM</span><span class="o">(</span><span class="i">c</span><span class="o">.</span><span class="i">valor_divida</span><span class="o">),</span> <span class="n">0</span><span class="o">)</span>       <span class="k">AS</span> <span class="i">taxa_90</span>
+<span class="k">FROM</span> <span class="i">dbo</span><span class="o">.</span><span class="i">contratos</span> <span class="i">c</span>
+<span class="k">LEFT JOIN</span> <span class="i">pagamentos_90d</span> <span class="i">pg</span> <span class="k">ON</span> <span class="i">pg</span><span class="o">.</span><span class="i">id_contrato</span> <span class="o">=</span> <span class="i">c</span><span class="o">.</span><span class="i">id_contrato</span>
+<span class="k">GROUP BY</span>
+    <span class="i">c</span><span class="o">.</span><span class="i">produto</span><span class="o">,</span>
+    <span class="k">CASE</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">30</span>  <span class="k">THEN</span> <span class="s">'1. 0-30'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">60</span>  <span class="k">THEN</span> <span class="s">'2. 31-60'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">90</span>  <span class="k">THEN</span> <span class="s">'3. 61-90'</span>
+        <span class="k">WHEN</span> <span class="i">c</span><span class="o">.</span><span class="i">dias_atraso</span> <span class="o">&lt;=</span> <span class="n">120</span> <span class="k">THEN</span> <span class="s">'4. 91-120'</span>
+        <span class="k">ELSE</span> <span class="s">'5. 121+'</span>
+    <span class="k">END</span>
+<span class="k">ORDER BY</span> <span class="i">c</span><span class="o">.</span><span class="i">produto</span><span class="o">,</span> <span class="i">faixa_atraso</span><span class="o">;</span></code></pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FECHAMENTO ==================== -->
+<section id="fechamento" style="padding-bottom:80px;">
+  <div class="wrap">
+    <span class="section-kicker">07 · Resumo executivo</span>
+    <h2>Em uma página.</h2>
+    <div class="spacer-md"></div>
+
+    <div class="grid-2">
+      <div class="card accent">
+        <h4>Diagnóstico</h4>
+        <p>A taxa de recuperação em 90 dias de MOB caiu de <strong>26,58% (jan-mar)</strong> para <strong>16,08% (abr-jun)</strong> — uma queda de 10,5 pp em janela comparável.</p>
+        <p>A queda é real e tem um ponto de quebra nítido na virada de março para abril. <strong>Não é flutuação nem efeito de maturação.</strong></p>
+      </div>
+      <div class="card positive">
+        <h4>Causa raiz</h4>
+        <p>Mix de perfil da carteira. A distribuição por produto, renda e score permaneceu estável; <strong>dias em atraso</strong> e <strong>valor da dívida</strong> mudaram drasticamente.</p>
+        <p>O contrafactual com taxas-por-atraso do período bom reproduz quase exatamente o resultado ruim — a operação <em>dentro</em> de cada segmento continua consistente.</p>
+      </div>
+    </div>
+
+    <div class="spacer-md"></div>
+
+    <div class="card amber">
+      <h4>Próximos passos — se essa fosse uma segunda-feira real</h4>
+      <p>1. Validar com Comercial e Operações <strong>o que mudou na entrada</strong> em abril. É contrato novo? Política de elegibilidade? Credor alterou critérios?</p>
+      <p>2. Reestruturar o dashboard da liderança para <strong>taxa MOB-normalizada</strong>. Sem isso, toda comparação mês-a-mês continuará enganosa.</p>
+      <p>3. Protótipo em 30 dias de <strong>segmentação de estratégia por faixa de atraso</strong>: canal, oferta e capacidade humana diferenciados.</p>
+      <p>4. Em paralelo, preparar a discussão comercial sobre <strong>pricing da carteira nova</strong>, com base no yield real por perfil de entrada.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand-big">Case Recovery</div>
+      <p>Diagnóstico de performance em recuperação de crédito. Análise preparada como parte do processo seletivo para a posição de Analista de BI Sênior.</p>
+    </div>
+    <div>
+      <h4>Seções</h4>
+      <ul>
+        <li><a href="#abordagem" style="color:#C4BEB0;text-decoration:none;">Abordagem</a></li>
+        <li><a href="#dados" style="color:#C4BEB0;text-decoration:none;">Base analítica</a></li>
+        <li><a href="#queda" style="color:#C4BEB0;text-decoration:none;">A queda é real?</a></li>
+        <li><a href="#drivers" style="color:#C4BEB0;text-decoration:none;">Drivers</a></li>
+        <li><a href="#recomendacoes" style="color:#C4BEB0;text-decoration:none;">Recomendações</a></li>
+        <li><a href="#sql" style="color:#C4BEB0;text-decoration:none;">Queries T-SQL</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Autor</h4>
+      <p style="color:#F5F2E9; font-family:'Fraunces',serif; font-size:22px; font-variation-settings:'opsz' 32;">Kaike Santana</p>
+      <p>Analista de BI · Analytics</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bottom">Recovery · 2026 · Preparado por Kaike Santana</div>
+  </div>
+</footer>
+
+<script>
+// ======================== DATA ========================
+const DATA = {"kpis": {"total_contratos": 8000, "total_clientes": 3000, "total_divida": 16130210.98, "total_pago": 3436754.94, "taxa_recup_bruta": 0.21306323545682473, "contratos_com_pgto": 3229, "perc_com_pgto": 0.403625, "janela_entrada_ini": "2025-01-01", "janela_entrada_fim": "2025-06-30", "janela_pgto_ini": "2025-01-06", "janela_pgto_fim": "2025-09-26"}, "taxa_safra_mob": {"mob_30": {"2025-01": 0.06260875244409232, "2025-02": 0.09510131849885158, "2025-03": 0.07891356555321395, "2025-04": 0.051785719070261076, "2025-05": 0.06378793725189136, "2025-06": 0.050489504651585894}, "mob_60": {"2025-01": 0.16968655461844762, "2025-02": 0.19829720595363984, "2025-03": 0.1671419585619686, "2025-04": 0.10269701540385098, "2025-05": 0.1155404967709476, "2025-06": 0.09784421422002995}, "mob_90": {"2025-01": 0.2528869978456807, "2025-02": 0.27515918518910987, "2025-03": 0.2711835972396421, "2025-04": 0.16307586481872885, "2025-05": 0.1740929894136332, "2025-06": 0.14554128753160647}}, "qtde_por_safra": {"2025-01": 1395, "2025-02": 1203, "2025-03": 1369, "2025-04": 1333, "2025-05": 1363, "2025-06": 1337}, "divida_por_safra": {"2025-01": 2890797.1, "2025-02": 2380727.14, "2025-03": 2761576.65, "2025-04": 2761867.8, "2025-05": 2621374.31, "2025-06": 2713867.98}, "composicao_atraso": {"1. 0-30": {"2025-01": 0.3541218637992832, "2025-02": 0.33582709891936824, "2025-03": 0.33966398831263694, "2025-04": 0.01350337584396099, "2025-05": 0.0, "2025-06": 0.0}, "2. 31-60": {"2025-01": 0.32688172043010755, "2025-02": 0.35993349958437243, "2025-03": 0.34404674945215485, "2025-04": 0.018754688672168042, "2025-05": 0.010271460014673514, "2025-06": 0.010471204188481676}, "3. 61-90": {"2025-01": 0.31899641577060933, "2025-02": 0.30423940149625933, "2025-03": 0.3162892622352082, "2025-04": 0.26406601650412603, "2025-05": 0.2575201760821717, "2025-06": 0.2400897531787584}, "4. 91-120": {"2025-01": 0.0, "2025-02": 0.0, "2025-03": 0.0, "2025-04": 0.23405851462865718, "2025-05": 0.2421129860601614, "2025-06": 0.2513089005235602}, "5. 121+": {"2025-01": 0.0, "2025-02": 0.0, "2025-03": 0.0, "2025-04": 0.4696174043510878, "2025-05": 0.4900953778429934, "2025-06": 0.4981301421091997}}, "taxa_por_atraso": {"1. 0-30": {"taxa": 0.31798921351193277, "qtde": 1381, "divida": 2829330.53}, "2. 31-60": {"taxa": 0.2980509223305914, "qtde": 1413, "divida": 2825588.27}, "3. 61-90": {"taxa": 0.16876719325947406, "qtde": 2268, "divida": 4525345.39}, "4. 91-120": {"taxa": 0.14754057396141626, "qtde": 978, "divida": 1993728.79}, "5. 121+": {"taxa": 0.1610132277847176, "qtde": 1960, "divida": 3956218.0}}, "heatmap_produto_atraso": {"cartao": {"1. 0-30": 0.31051686481807494, "2. 31-60": 0.2946189591697265, "3. 61-90": 0.17158721708435817, "4. 91-120": 0.1464867856227373, "5. 121+": 0.1595288030667686}, "emprestimo": {"1. 0-30": 0.330176295237409, "2. 31-60": 0.31307440398409137, "3. 61-90": 0.1809902421149339, "4. 91-120": 0.16358427055341968, "5. 121+": 0.16533717737518167}, "financiamento": {"1. 0-30": 0.3157069252198342, "2. 31-60": 0.2837024200760799, "3. 61-90": 0.1436099569429285, "4. 91-120": 0.1258100846913867, "5. 121+": 0.15806831915057235}}, "comp_produto": {"A. Jan-Mar (bom)": {"cartao": {"qtde": 1932, "divida": 3903150.53, "peso_divida": 0.48588341954709346, "taxa": 0.2619325086598697}, "emprestimo": {"qtde": 1232, "divida": 2475185.52, "peso_divida": 0.30812329558579715, "taxa": 0.27852438713361577}, "financiamento": {"qtde": 803, "divida": 1654764.84, "peso_divida": 0.2059932848671094, "taxa": 0.255780567588081}}, "B. Abr-Jun (ruim)": {"cartao": {"qtde": 2018, "divida": 4045392.18, "peso_divida": 0.4996093834757285, "taxa": 0.1603013060652132}, "emprestimo": {"qtde": 1215, "divida": 2429247.76, "peso_divida": 0.30001416962332544, "taxa": 0.17181224857854765}, "financiamento": {"qtde": 800, "divida": 1622470.15, "peso_divida": 0.2003764469009461, "taxa": 0.14538359303559453}}}, "comp_renda": {"A. Jan-Mar (bom)": {"alta": {"qtde": 595, "divida": 1242788.38, "peso_divida": 0.15470842418362807, "taxa": 0.2687673825852797}, "baixa": {"qtde": 1976, "divida": 3925212.4, "peso_divida": 0.4886297898842897, "taxa": 0.28539471137918554}, "media": {"qtde": 1396, "divida": 2865100.11, "peso_divida": 0.35666178593208236, "taxa": 0.2376050971566226}}, "B. Abr-Jun (ruim)": {"alta": {"qtde": 589, "divida": 1194743.24, "peso_divida": 0.14755180882071964, "taxa": 0.1637724771725848}, "baixa": {"qtde": 2004, "divida": 3877283.8, "peso_divida": 0.47884785521052486, "taxa": 0.16223713363463363}, "media": {"qtde": 1440, "divida": 3025083.05, "peso_divida": 0.37360033596875547, "taxa": 0.15769194832518732}}}, "comp_score": {"A. Jan-Mar (bom)": {"1. 200-399": {"qtde": 399, "divida": 851806.43, "peso_divida": 0.10603706360272042, "taxa": 0.28054474770752785}, "2. 400-549": {"qtde": 1099, "divida": 2200436.0, "peso_divida": 0.2739211208885987, "taxa": 0.25954960744143435}, "3. 550-699": {"qtde": 1503, "divida": 3058809.37, "peso_divida": 0.3807756695559191, "taxa": 0.2610974413224058}, "4. 700-849": {"qtde": 786, "divida": 1609265.61, "peso_divida": 0.2003293164166895, "taxa": 0.2669010431410387}, "5. 850-1000": {"qtde": 180, "divida": 312783.48, "peso_divida": 0.03893682953607221, "taxa": 0.3093646122231264}}, "B. Abr-Jun (ruim)": {"1. 200-399": {"qtde": 384, "divida": 758753.4, "peso_divida": 0.0937066918402242, "taxa": 0.1588408302354889}, "2. 400-549": {"qtde": 1089, "divida": 2231241.85, "peso_divida": 0.27556027091142093, "taxa": 0.1586275239503956}, "3. 550-699": {"qtde": 1549, "divida": 3063823.25, "peso_divida": 0.3783847837000324, "taxa": 0.15795092291959076}, "4. 700-849": {"qtde": 824, "divida": 1658184.84, "peso_divida": 0.20478724156756525, "taxa": 0.16906679716116568}, "5. 850-1000": {"qtde": 187, "divida": 385106.75, "peso_divida": 0.0475610119807572, "taxa": 0.16359518497143974}}}, "comp_atraso": {"A. Jan-Mar (bom)": {"1. 0-30": {"qtde": 1363, "divida": 2798726.16, "peso_divida": 0.34839922942882395, "taxa": 0.3162424150850114}, "2. 31-60": {"qtde": 1360, "divida": 2707699.72, "peso_divida": 0.33706780943964965, "taxa": 0.3047084851787036}, "3. 61-90": {"qtde": 1244, "divida": 2526675.01, "peso_divida": 0.31453296113152635, "taxa": 0.1681590344299958}}, "B. Abr-Jun (ruim)": {"1. 0-30": {"qtde": 18, "divida": 30604.37, "peso_divida": 0.003779665789377948, "taxa": 0.4777314481559333}, "2. 31-60": {"qtde": 53, "divida": 117888.55, "peso_divida": 0.014559336440984465, "taxa": 0.14513801382746672}, "3. 61-90": {"qtde": 1024, "divida": 1998670.38, "peso_divida": 0.24683749606768654, "taxa": 0.16953601423762532}, "4. 91-120": {"qtde": 978, "divida": 1993728.79, "peso_divida": 0.24622720548931057, "taxa": 0.1475405739614163}, "5. 121+": {"qtde": 1960, "divida": 3956218.0, "peso_divida": 0.4885962962126405, "taxa": 0.16101322778471763}}}, "comp_valor": {"A. Jan-Mar (bom)": {"1. <500": {"qtde": 843, "divida": 199746.91, "peso_divida": 0.02486548005996723, "taxa": 0.2713233461283581}, "2. 500-1500": {"qtde": 1226, "divida": 1191323.73, "peso_divida": 0.1483018508435539, "taxa": 0.2592611749620735}, "3. 1500-3000": {"qtde": 1008, "divida": 2165075.96, "peso_divida": 0.26951932879309326, "taxa": 0.26680262987170206}, "4. 3000-6000": {"qtde": 682, "divida": 2810694.74, "peso_divida": 0.3498891372693815, "taxa": 0.2724958740983732}, "5. 6000+": {"qtde": 208, "divida": 1666259.55, "peso_divida": 0.20742420303400425, "taxa": 0.2571073396098465}}, "B. Abr-Jun (ruim)": {"1. <500": {"qtde": 880, "divida": 208083.46, "peso_divida": 0.025698484729383245, "taxa": 0.16153989365613203}, "2. 500-1500": {"qtde": 1233, "divida": 1167295.8, "peso_divida": 0.14416202657805288, "taxa": 0.150256627326167}, "3. 1500-3000": {"qtde": 1018, "divida": 2201708.58, "peso_divida": 0.2719128868853011, "taxa": 0.15645379371687781}, "4. 3000-6000": {"qtde": 704, "divida": 2914259.07, "peso_divida": 0.3599134799462755, "taxa": 0.17124640878273048}, "5. 6000+": {"qtde": 198, "divida": 1605763.18, "peso_divida": 0.19831312186098732, "taxa": 0.15519532587613574}}}, "taxa_periodo": {"A. Jan-Mar (bom)": {"qtde": 3967, "divida": 8033100.890000001, "pago_90": 2135018.2300000004, "taxa_90": 0.26577759438547277, "divida_mediana": 1416.42, "atraso_mediano": 44.0, "score_medio": 595.4055961683893}, "B. Abr-Jun (ruim)": {"qtde": 4033, "divida": 8097110.09, "pago_90": 1301736.71, "taxa_90": 0.1607655935921701, "divida_mediana": 1406.5, "atraso_mediano": 119.0, "score_medio": 598.3642449789239}}, "contrafactual_atraso": {"taxa_real_abrjun": 0.1607655935921701, "taxa_cf_abrjun": 0.16213856894911033, "taxa_janmar": 0.26577759438547277}, "curva_recup": {"mobs": [0, 15, 30, 45, 60, 75, 90, 105, 120], "series": {"2025-01": [0.0, 0.030510401439104808, 0.06260875244409231, 0.11953606152434565, 0.16968655461844762, 0.21558042589706486, 0.2528869978456807, 0.2528869978456807, 0.2528869978456807], "2025-02": [0.0, 0.044849360603332306, 0.09510131849885158, 0.1458838999919999, 0.19829720595363987, 0.23941621046080905, 0.27515918518910987, 0.27515918518910987, 0.27515918518910987], "2025-03": [0.0, 0.035359358937221606, 0.07891356555321397, 0.1274702224904748, 0.16714195856196856, 0.21609549747605233, 0.2711835972396421, 0.2711835972396421, 0.2711835972396421], "2025-04": [0.0, 0.018368974793073006, 0.051785719070261076, 0.07829796198065672, 0.10269701540385098, 0.13324003053296035, 0.16307586481872885, 0.16307586481872885, 0.16307586481872885], "2025-05": [0.0, 0.03512188612239814, 0.06378793725189136, 0.0924453097276291, 0.1155404967709476, 0.1439843362163719, 0.1740929894136332, 0.1740929894136332, 0.1740929894136332], "2025-06": [0.0, 0.021501926560185878, 0.05048950465158588, 0.07808719199376823, 0.09784421422002998, 0.12334555419309677, 0.14554128753160644, 0.14554128753160644, 0.14554128753160644]}}};
+
+// ======================== CHART DEFAULTS ========================
+Chart.defaults.font.family = "'Manrope', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#1B1B1B';
+Chart.defaults.borderColor = '#D9D2C3';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.boxHeight = 12;
+Chart.defaults.plugins.legend.labels.usePointStyle = false;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+const COLORS = {
+  ink: '#1B1B1B',
+  accent: '#7A1C1C',
+  accentSoft: '#A83A3A',
+  amber: '#C08B2B',
+  amberSoft: '#D9AB5B',
+  positive: '#2D4A22',
+  positiveSoft: '#4F7A3C',
+  muted: '#7A7469',
+  rule: '#D9D2C3',
+  bg: '#F5F2E9',
+};
+
+const percentFormatter = (v) => (v*100).toFixed(1) + '%';
+const pctAxis = (v) => (v*100).toFixed(0) + '%';
+
+// Helpers
+function fmtPct(v, digits=2) { return (v*100).toFixed(digits) + '%'; }
+function fmtMoney(v) { return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+// ======================== CHART 1 — Taxa por safra × MOB ========================
+(function() {
+  const safras = Object.keys(DATA.taxa_safra_mob.mob_90);
+  const ctx = document.getElementById('chartSafraMob');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: safras.map(s => { const [y,m]=s.split('-'); const names=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']; return names[parseInt(m)-1]+'/'+y.slice(2); }),
+      datasets: [
+        { label: 'Taxa @30d MOB', data: safras.map(s => DATA.taxa_safra_mob.mob_30[s]), backgroundColor: COLORS.amberSoft, borderColor: COLORS.amber, borderWidth: 1 },
+        { label: 'Taxa @60d MOB', data: safras.map(s => DATA.taxa_safra_mob.mob_60[s]), backgroundColor: COLORS.accentSoft, borderColor: COLORS.accent, borderWidth: 1 },
+        { label: 'Taxa @90d MOB', data: safras.map(s => DATA.taxa_safra_mob.mob_90[s]), backgroundColor: COLORS.positiveSoft, borderColor: COLORS.positive, borderWidth: 1 },
+      ]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', align: 'end' },
+        tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmtPct(c.parsed.y)}` } }
+      },
+      scales: {
+        y: { ticks: { callback: pctAxis }, grid: { color: COLORS.rule }, beginAtZero: true, max: 0.32 },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ======================== CHART — Curva de recuperação ========================
+(function() {
+  const safras = Object.keys(DATA.curva_recup.series);
+  const mobs = DATA.curva_recup.mobs;
+  const palette = ['#2D4A22','#4F7A3C','#7A6F1C','#C08B2B','#A83A3A','#7A1C1C'];
+  const ctx = document.getElementById('chartCurva');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: mobs.map(m => m + 'd'),
+      datasets: safras.map((s, i) => ({
+        label: (()=>{const [y,m]=s.split('-');const names=['jan','fev','mar','abr','mai','jun','jul','ago','set'];return names[parseInt(m)-1]+'/'+y.slice(2);})(),
+        data: DATA.curva_recup.series[s],
+        borderColor: palette[i % palette.length],
+        backgroundColor: 'transparent',
+        borderWidth: 2.2,
+        tension: 0.15,
+        pointRadius: 3,
+        pointBackgroundColor: palette[i % palette.length],
+      }))
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', align: 'end' },
+        tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmtPct(c.parsed.y)}` } }
+      },
+      scales: {
+        y: { ticks: { callback: pctAxis }, grid: { color: COLORS.rule }, beginAtZero: true },
+        x: { grid: { display: false }, title: { display: true, text: 'MOB (dias desde entrada)' } }
+      }
+    }
+  });
+})();
+
+// ======================== CHART — Produto/Renda/Score composição ========================
+function stackedBarComp(elId, compData, title) {
+  const periodos = Object.keys(compData);
+  const keys = Array.from(new Set(periodos.flatMap(p => Object.keys(compData[p]))));
+  const colors = [COLORS.accent, COLORS.amber, COLORS.positive, COLORS.accentSoft, COLORS.positiveSoft, COLORS.amberSoft, COLORS.muted];
+  const datasets = keys.map((k, i) => ({
+    label: k,
+    data: periodos.map(p => compData[p][k]?.peso_divida || 0),
+    backgroundColor: colors[i % colors.length],
+    borderWidth: 0,
+  }));
+  new Chart(document.getElementById(elId), {
+    type: 'bar',
+    data: { labels: periodos.map(p => p.replace(' (bom)','').replace(' (ruim)','')), datasets },
+    options: {
+      indexAxis: 'y',
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10 } },
+        tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmtPct(c.parsed.x, 1)}` } }
+      },
+      scales: {
+        x: { stacked: true, ticks: { callback: pctAxis }, grid: { color: COLORS.rule }, max: 1 },
+        y: { stacked: true, grid: { display: false } }
+      }
+    }
+  });
+}
+stackedBarComp('chartProduto', DATA.comp_produto);
+stackedBarComp('chartRenda', DATA.comp_renda);
+stackedBarComp('chartScore', DATA.comp_score);
+stackedBarComp('chartAtraso', DATA.comp_atraso);
+stackedBarComp('chartValor', DATA.comp_valor);
+
+// ======================== CHART — Contrafactual ========================
+(function() {
+  const d = DATA.contrafactual_atraso;
+  const ctx = document.getElementById('chartCF');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Jan-Mar\n(real)', 'Abr-Jun\n(contrafactual)', 'Abr-Jun\n(real)'],
+      datasets: [{
+        label: 'Taxa @90d MOB',
+        data: [d.taxa_janmar, d.taxa_cf_abrjun, d.taxa_real_abrjun],
+        backgroundColor: [COLORS.positive, COLORS.amber, COLORS.accent],
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (c) => fmtPct(c.parsed.y) } },
+        title: { display: false }
+      },
+      scales: {
+        y: { ticks: { callback: pctAxis }, grid: { color: COLORS.rule }, beginAtZero: true, max: 0.32 },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ======================== CHART — Taxa por faixa de atraso ========================
+(function() {
+  const faixas = Object.keys(DATA.taxa_por_atraso);
+  new Chart(document.getElementById('chartAtrasoTaxa'), {
+    type: 'bar',
+    data: {
+      labels: faixas.map(f => f.split('. ')[1] + 'd'),
+      datasets: [{
+        label: 'Taxa @90d MOB',
+        data: faixas.map(f => DATA.taxa_por_atraso[f].taxa),
+        backgroundColor: faixas.map((_, i) => {
+          const palette = [COLORS.positive, COLORS.positiveSoft, COLORS.amber, COLORS.accentSoft, COLORS.accent];
+          return palette[i] || COLORS.muted;
+        }),
+        borderWidth: 0,
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: {
+          label: (c) => {
+            const f = faixas[c.dataIndex];
+            const d = DATA.taxa_por_atraso[f];
+            return [`Taxa: ${fmtPct(d.taxa, 2)}`, `Contratos: ${d.qtde.toLocaleString('pt-BR')}`, `Dívida: R$ ${(d.divida/1e6).toFixed(2)}mi`];
+          }
+        } }
+      },
+      scales: {
+        y: { ticks: { callback: pctAxis }, grid: { color: COLORS.rule }, beginAtZero: true, max: 0.38 },
+        x: { grid: { display: false }, title: { display: true, text: 'Dias de atraso na entrada' } }
+      }
+    }
+  });
+})();
+
+// ======================== HEATMAP ========================
+(function() {
+  const hm = DATA.heatmap_produto_atraso;
+  const produtos = Object.keys(hm);
+  const faixas = ['1. 0-30','2. 31-60','3. 61-90','4. 91-120','5. 121+'];
+  const el = document.getElementById('heatmap');
+  el.className = 'heatmap';
+  el.style.gridTemplateColumns = 'minmax(150px, 1fr) repeat(' + faixas.length + ', 1fr)';
+
+  // header
+  const hEmpty = document.createElement('div'); hEmpty.className = 'cell header'; hEmpty.innerHTML = ''; el.appendChild(hEmpty);
+  faixas.forEach(f => {
+    const c = document.createElement('div'); c.className = 'cell header';
+    c.textContent = f.split('. ')[1] + 'd';
+    el.appendChild(c);
+  });
+  produtos.forEach(prod => {
+    const rl = document.createElement('div'); rl.className = 'cell rowlabel'; rl.textContent = prod; el.appendChild(rl);
+    faixas.forEach(f => {
+      const v = hm[prod][f];
+      const c = document.createElement('div'); c.className = 'cell';
+      if (v === null || v === undefined) {
+        c.textContent = '—';
+        c.style.color = COLORS.muted;
+      } else {
+        c.textContent = (v*100).toFixed(1) + '%';
+        // Gradient: taxa alta = verde (positive), taxa baixa = accent
+        const normalized = Math.min(1, Math.max(0, (v - 0.10) / (0.35 - 0.10)));
+        // interpolate from accent (#7A1C1C) at 0 to positive (#2D4A22) at 1
+        const mix = (a, b, t) => a + (b - a) * t;
+        const r = Math.round(mix(0x7A, 0x2D, normalized));
+        const g = Math.round(mix(0x1C, 0x4A, normalized));
+        const bb = Math.round(mix(0x1C, 0x22, normalized));
+        const alpha = 0.12 + normalized * 0.22;
+        c.style.backgroundColor = `rgba(${r},${g},${bb},${alpha})`;
+        c.style.color = COLORS.ink;
+        c.style.fontWeight = '600';
+      }
+      el.appendChild(c);
+    });
+  });
+})();
+
+// ======================== SCROLL REVEAL ========================
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('section .wrap > *').forEach(el => {
+  el.classList.add('reveal');
+  io.observe(el);
+});
+
+</script>
+</body>
+</html>
