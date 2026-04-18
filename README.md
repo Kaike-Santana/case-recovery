@@ -1,7 +1,7 @@
 # 📊 Case Técnico — Diagnóstico de Performance em Recuperação de Crédito
 
 > **Processo Seletivo · Analista de BI (Analytics) · Recovery**  
-> Kaike Natanse de Souza Santana
+> Kaike Natan de Sousa Santana
 
 ---
 
