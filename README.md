@@ -40,7 +40,7 @@ Case_Recovery/
 ### Opção 2 — GitHub Pages
 Caso o repositório esteja publicado:
 ```
-https://kaike-santana.github.io/case-recovery//
+https://kaike-santana.github.io/case-recovery/
 ```
 
 ---
